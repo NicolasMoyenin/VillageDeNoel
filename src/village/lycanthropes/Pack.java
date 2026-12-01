@@ -76,7 +76,7 @@ public class Pack {
             c.setPack(this);
             members.add(c);
         }
-        System.out.println("The pack " + name + " welcomes " + cubs.size() + " new cub(s)!");
+        System.out.println("La meute " + name + " accueille " + cubs.size() + " nouveau(x) jeune(s) !");
     }
 
     public void declareOmegas() {
@@ -130,7 +130,7 @@ public class Pack {
     }
 
     public void displayCharacteristics() {
-        System.out.println("\n=== Pack: " + name + " (" + members.size() + " members) ===");
+        System.out.println("\n=== Meute : " + name + " (" + members.size() + " membres) ===");
         if (alphaCouple != null) alphaCouple.displayCharacteristics();
         for (Lycanthrope l : members) {
             l.displayCharacteristics();

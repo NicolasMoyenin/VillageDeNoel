@@ -10,13 +10,13 @@ public class VisitingChild extends Humanoid implements Entertainable {
 
     @Override
     public void entertain() {
-        System.out.println(getName() + " has fun in the Christmas village.");
+        System.out.println(getName() + " s'amuse dans le village de Noël.");
         setChristmasMagic(getChristmasMagic() * 2);
     }
 
     @Override
     public void makeSound() {
-        System.out.println("*- Marvels at the Christmas decorations -*");
+        System.out.println("*- S'émerveille devant les décorations de Noël -*");
     }
 
 }

@@ -32,9 +32,9 @@ public abstract class Character {
     // 2) Se déplacer (si le personnage pas en repos)
     public void move() {
         if (!resting) {
-            System.out.println(name + " moves around the village.");
+            System.out.println(name + " se déplace dans le village.");
         } else {
-            System.out.println(name + " is resting and cannot move.");
+            System.out.println(name + " se repose et ne peut pas se déplacer.");
         }
     }
 
@@ -42,10 +42,10 @@ public abstract class Character {
     public void eat(Food food) {
         if (!resting && food != null) {
             this.hunger = Math.max(0, this.hunger - food.getNutritionalValue());
-            System.out.println("**Crunch-crunch-crunch-crunch... Burp.**");
-            System.out.println(name + " ate and their hunger decreased.");
+            System.out.println("**Crouic-crouic-crouic-crouic... Burp.**");
+            System.out.println(name + " a mangé et sa faim réduit.");
         } else {
-            System.out.println(name + " cannot eat (resting or invalid food).");
+            System.out.println(name + " ne peut pas manger (en train de se reposer ou nourriture invalide).");
         }
     }
 
@@ -53,9 +53,9 @@ public abstract class Character {
     public void changeRestState(boolean resting) {
         this.resting = resting;
         if (resting) {
-            System.out.println(name + " goes to rest.");
+            System.out.println(name + " va se reposer.");
         } else {
-            System.out.println(name + " gets back to work.");
+            System.out.println(name + " se remet en activité.");
         }
     }
 

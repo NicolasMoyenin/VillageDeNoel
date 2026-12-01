@@ -11,6 +11,6 @@ public class Reindeer extends Creature {
 
     @Override
     public void makeSound() {
-        System.out.println("*- Snort, Snort, Snort -*");
+        System.out.println("*- Rhein, Rhein, Rhein -*");
     }
 }

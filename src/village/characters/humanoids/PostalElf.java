@@ -14,13 +14,13 @@ public class PostalElf extends Humanoid implements Worker {
 
     @Override
     public void makeSound(){
-        System.out.println("*- Shakes his sack full of presents -*");
+        System.out.println("*- Secoue son baluchons rempli de cadeaux -*");
     }
 
 
     @Override
     public void work(){
-        System.out.println(getName() + " gets to work.");
+        System.out.println(getName() + " se met au travail.");
 
         modifyChristmasMagic(5);
     }

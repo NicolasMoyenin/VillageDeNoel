@@ -11,12 +11,12 @@ public class NorthSpirit extends Creature implements FantasticBeing {
 
     @Override
     public void makeSound() {
-        System.out.println("*- North wind -*");
+        System.out.println("*- Vent du nord -*");
     }
 
     @Override
     public void actFantastically() {
-        System.out.println(getName() + " unleashes a blizzard (a very tiny one).");
+        System.out.println(getName() + " lance un blizzard (mais un tout petit).");
         modifyChristmasMagic(3);
     }
 }

@@ -20,26 +20,26 @@ public class Elf extends Humanoid implements Entertainable, Worker, FantasticBei
 
     @Override
     public void makeSound(){
-        System.out.println("*- Sound of jingle bells and high-pitched giggle -*");
+        System.out.println("*- Son de grelots et petit rire aigu -*");
     }
 
     @Override
     public void work(){
-        System.out.println(getName() + " gets to work.");
+        System.out.println(getName() + " se met au travail.");
 
         modifyChristmasMagic(5); //selon l'enoncer, travailler augmente magie de noel.
     }
 
     @Override
     public void entertain(){
-        System.out.println(getName() + " starts hopping around everywhere.");
+        System.out.println(getName() + " se met a sautiller partout.");
         modifyChristmasMagic(3); //augmente aussi la magie de noel
 
     }
 
     @Override
     public void actFantastically(){
-        System.out.println(getName() + " blows snow out of his mouth.");
+        System.out.println(getName() + " souffle de la neige par sa bouche.");
         modifyChristmasMagic(3);
     }
 
@@ -51,7 +51,7 @@ public class Elf extends Humanoid implements Entertainable, Worker, FantasticBei
         if (!prankster) {
             return; // rien s'il n'est pas en mode farceur
         }
-        System.out.println(getName() + " plays the prank: " + prank);
+        System.out.println(getName() + " fait la farce : " + prank);
 
         for (Character c : witnesses) {
             if (c instanceof Humanoid h && !h.isAtWork()) {

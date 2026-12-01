@@ -18,9 +18,9 @@ public class Howl {
         if (emitter.getPack() != null) {
             packName = emitter.getPack().getName();
         } else {
-            packName = "Solitary";
+            packName = "Solitaire";
         }
-        System.out.println("Howl [" + type + "] emitted by " + emitter.getName() + " (" + packName + ")");
+        System.out.println("Hurlement [" + type + "] émis par " + emitter.getName() + " (" + packName + ")");
     }
 
     public Lycanthrope getEmitter() { return emitter; }

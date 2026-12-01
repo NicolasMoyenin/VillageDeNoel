@@ -7,7 +7,7 @@ public class ClockTower extends Building {
     private static ClockTower instance;
 
     private ClockTower() {
-        super("Clock Tower", 36.0, 0, false);
+        super("Tour de l'horloge", 36.0, 0, false);
     }
 
     public static ClockTower getInstance() {

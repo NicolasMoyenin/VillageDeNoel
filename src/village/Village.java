@@ -38,7 +38,7 @@ public class Village {
             buildings.add(b);
             return true;
         }
-        System.out.println("Max area reached for " + b.getName());
+        System.out.println("Superficie max atteinte pour " + b.getName());
         return false;
     }
 
@@ -48,7 +48,7 @@ public class Village {
         for (Building bld : buildings) {
             total += bld.getPresentCharactersCount();
         }
-        System.out.println("Total number of characters: " + total);
+        System.out.println("Nombre total de personnages : " + total);
     }
 
     //Affiche personnages de tous les batiments
@@ -72,7 +72,7 @@ public class Village {
     //intervalle de temps (événements aléatoires + activités)
     public void passTimeInterval() {
         Random random = new Random();
-        System.out.println("\n--- A time interval passes in the village... ---\n");
+        System.out.println("\n--- Un intervalle de temps s'écoule dans le village... ---\n");
 
         for (Building b : buildings) {
             //a) Modifier l'état de propreté du batiment au hasard
@@ -157,12 +157,12 @@ public class Village {
         // Initialisation de quelques bâtiments (dont les Singletons)
         village.addBuilding(SantaHouse.getInstance());
         village.addBuilding(ClockTower.getInstance());
-        Workshop workshop = new Workshop("Main Workshop", 150.0, 10);
-        DormitoryChalet dormitory = new DormitoryChalet("North Chalet", 100.0, 8);
-        Enclosure enclosure = new Enclosure("Reindeer Enclosure", 300.0, 10);
-        CandyShop candyShop = new CandyShop("Polar Sweetness", 60.0, 6);
-        Playground playground = new Playground("Snowy Square", 200.0, 15);
-        Storage storage = new Storage("Grand Storage", 80.0);
+        Workshop workshop = new Workshop("Atelier Principal", 150.0, 10);
+        DormitoryChalet dormitory = new DormitoryChalet("Chalet du Nord", 100.0, 8);
+        Enclosure enclosure = new Enclosure("Enclos des Rennes", 300.0, 10);
+        CandyShop candyShop = new CandyShop("La Douceur Polaire", 60.0, 6);
+        Playground playground = new Playground("Place Enneigée", 200.0, 15);
+        Storage storage = new Storage("Grande Réserve", 80.0);
 
         village.addBuilding(workshop);
         village.addBuilding(dormitory);
@@ -194,7 +194,7 @@ public class Village {
         int totalMagic = village.calculateTotalMagic();
         while (totalMagic > 100 && totalMagic < 600) {
             village.displayCharacterCount();
-            System.out.println("Total Christmas magic of the village: " + totalMagic);
+            System.out.println("Magie de Noël totale du village : " + totalMagic);
 
             village.passTimeInterval();
             village.santaClaus.playTurn(village.buildings, 2, scanner); // 2 actions max par tour
@@ -203,10 +203,10 @@ public class Village {
         }
 
         if (totalMagic >= 600) {
-            System.out.println("VICTORY!!!");
+            System.out.println("VICTOIRE !!!");
         }
         if (totalMagic <= 100) {
-            System.out.println("Defeat...");
+            System.out.println("Défaite...");
         }
         scanner.close();
     }

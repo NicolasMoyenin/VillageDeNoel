@@ -11,19 +11,19 @@ public class ChristmasFairy extends Humanoid implements Worker, FantasticBeing {
 
     @Override
     public void makeSound(){
-        System.out.println("*- Magical chime -*");
+        System.out.println("*- Tintement magique -*");
     }
 
     @Override
     public void work(){
-        System.out.println(getName() + " gets to work.");
+        System.out.println(getName() + " se met au travail.");
 
         modifyChristmasMagic(5); //selon l'enoncer, travailler augmente magie de noel.
     }
 
     @Override
     public void actFantastically(){
-        System.out.println(getName() + " makes it rain sparkles.");
+        System.out.println(getName() + " Fait pleuvoir des étincelles.");
         modifyChristmasMagic(3);
     }
 }

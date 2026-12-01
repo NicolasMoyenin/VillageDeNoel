@@ -38,7 +38,7 @@ public abstract class Building {
 
     public void clean() {
         this.cleanlinessState = CleanlinessState.GOOD;
-        System.out.println("The building " + name + " has been cleaned.");
+        System.out.println("Le bâtiment " + name + " a été nettoyé.");
     }
 
 
@@ -76,8 +76,8 @@ public abstract class Building {
     }
 
     public void displayCharacteristics() {
-        System.out.println("Name: " + getName() + ", Area: " + getArea() + ", Number of people/capacity: " + getPresentCharactersCount() + "/" + getMaxCapacity() +
-                ", Building state: " + getCleanlinessState() + ", Present characters: " + getPresentCharacters());
+        System.out.println("Nom : " + getName() + ", Superficie : " + getArea() + ", Nb de personnes/capacité : " + getPresentCharactersCount() + "/" + getMaxCapacity() +
+                ", Etat du batiment : " + getCleanlinessState() + ", Personnes présentes : " + getPresentCharacters());
 
     }
 }

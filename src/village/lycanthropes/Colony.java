@@ -32,11 +32,11 @@ public class Colony {
     }
 
     public void displayAllLycanthropes() {
-        System.out.println("\n================ COLONY STATUS ================");
+        System.out.println("\n================ ÉTAT DE LA COLONIE ================");
         for (Pack p : packs) {
             p.displayCharacteristics();
         }
-        System.out.println("\n--- Solitaries (" + solitaries.size() + ") ---");
+        System.out.println("\n--- Solitaires (" + solitaries.size() + ") ---");
         for (Lycanthrope s : solitaries) {
             s.displayCharacteristics();
             System.out.println();
@@ -56,18 +56,18 @@ public class Colony {
             List<Lycanthrope> founders = new ArrayList<>();
             founders.add(solitaryMale);
             founders.add(solitaryFemale);
-            Pack newPack = new Pack("Pack_" + (packs.size() + 1), founders);
+            Pack newPack = new Pack("Meute_" + (packs.size() + 1), founders);
             packs.add(newPack);
             solitaries.remove(solitaryMale);
             solitaries.remove(solitaryFemale);
-            System.out.println("\n>>> A new pack has been created: " + newPack.getName() + " with " + solitaryMale.getName() + " and " + solitaryFemale.getName() + " as founders. <<<");
+            System.out.println("\n>>> Une nouvelle meute a été créée : " + newPack.getName() + " avec " + solitaryMale.getName() + " et " + solitaryFemale.getName() + " comme fondateurs. <<<");
         }
     }
 
     public void passTimeInterval() {
         Random random = new Random();
         matingSeason = random.nextBoolean();
-        System.out.println("\n>>> New interval in the colony (Mating season: " + matingSeason + ") <<<");
+        System.out.println("\n>>> Nouvel intervalle dans la colonie (Saison des amours : " + matingSeason + ") <<<");
 
         checkNewPackCreation();
 
@@ -115,7 +115,7 @@ public class Colony {
         Lycanthrope l4 = new Lycanthrope("Nyx", "F", 12, AgeCategory.YOUNG, 25, 1.0);
 
         List<Lycanthrope> founders = List.of(l1, l2, l3, l4);
-        Pack northPack = new Pack("Northern Fangs", founders);
+        Pack northPack = new Pack("Crocs du Nord", founders);
         colony.addPack(northPack);
 
         colony.addSolitary(new Lycanthrope("Shadow", "M", 28, AgeCategory.ADULT, 65, 1.2));

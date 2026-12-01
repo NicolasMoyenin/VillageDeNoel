@@ -39,13 +39,13 @@ public class Lycanthrope extends Creature implements FantasticBeing {
 
     @Override
     public void actFantastically() {
-        System.out.println(getName() + " licks its chops.");
+        System.out.println(getName() + " se lèche les babines.");
         modifyChristmasMagic(3);
     }
 
     @Override
     public void makeSound() {
-        System.out.println("*- AWOOOOOO -*");
+        System.out.println("*- AOUUUUUUH -*");
         howl(HowlType.BELONGING);
     }
 
@@ -69,13 +69,13 @@ public class Lycanthrope extends Creature implements FantasticBeing {
     }
 
     public void displayCharacteristics() {
-        System.out.println("Name: " + this.getName() + ", Gender: " + this.getGender() + ", Strength: " + this.getStrength() + ", Domination Factor: " + this.getDominationFactor() + ", Rank: ");
+        System.out.println("Nom : " + this.getName() + ", Sexe : " + this.getGender() + ", Force : " + this.getStrength() + ", Facteur de Domination : " + this.getDominationFactor() + ", Rang : ");
         if (this.getRank() == null) {
-            System.out.print("Solitary");
+            System.out.print("Solitaire");
         } else {
             System.out.print(this.getRank());
         }
-        System.out.print(", Level: " + this.calculateLevel() + ", Pack: " + this.getPack());
+        System.out.print(", Niveau : " + this.calculateLevel() + ", Meute : " + this.getPack());
     }
 
     public Howl howl(HowlType type) {
@@ -86,7 +86,7 @@ public class Lycanthrope extends Creature implements FantasticBeing {
 
     public void hearHowl(Howl h) {
         if (this.isAlive() && !this.isResting() && h != null && h.getEmitter() != this) {
-            System.out.println(this.getName() + " heard the howl.");
+            System.out.println(this.getName() + " à entendu le hurlement.");
             if (h.getType() == HowlType.BELONGING && this.getPack() != null
                     && this.getPack() == h.getEmitter().getPack()) // Pour ne pas que le loup réponde aux hurlements d'une autre meute
             {
@@ -100,7 +100,7 @@ public class Lycanthrope extends Creature implements FantasticBeing {
         boolean isAlphaFemale = target.getRank() == DominationRank.ALPHA && "F".equals(target.getGender());
         if (target != null && target != this && !isAlphaFemale && (this.strength * this.impetuosityFactor) >= target.getStrength()) {
             if (this.calculateLevel() > target.calculateLevel() || target.getRank() == DominationRank.OMEGA) {
-                System.out.println("Domination successful!");
+                System.out.println("Domination réussie ! ");
                 this.howl(HowlType.DOMINATION);
                 target.howl(HowlType.SUBMISSION);
                 this.dominationFactor++;
@@ -111,7 +111,7 @@ public class Lycanthrope extends Creature implements FantasticBeing {
                 this.setRank(target.getRank());
                 target.setRank(temp);
             } else {
-                System.out.println("Failure!");
+                System.out.println("Échec !");
                 target.howl(HowlType.AGGRESSION);
                 this.dominationFactor--;
             }
@@ -128,7 +128,7 @@ public class Lycanthrope extends Creature implements FantasticBeing {
     }
 
     public void transformToHuman() {
-        System.out.println(getName() + " transforms into a human!");
+        System.out.println(getName() + " se transforme en humain !");
         Random die = new Random();
         if (die.nextInt(99) < (calculateLevel()) / 2) {
             leavePack();

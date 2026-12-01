@@ -27,7 +27,7 @@ public abstract class Creature extends Character {
         Random random = new Random();
         if (random.nextInt(100) < risk) {
             target.setAlive(false);
-            System.out.println(target.getName() + " was tragically devoured...");
+            System.out.println(target.getName() + " s'est tragiquement fait dévorer...");
             for (Character c : witnesses) {
                 if (c instanceof Humanoid h && c.isAlive()) {
                     c.modifyChristmasMagic(-30);

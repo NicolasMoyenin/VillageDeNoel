@@ -18,7 +18,7 @@ public class AlphaCouple {
     }
 
     public void displayCharacteristics() {
-        System.out.println("Alpha Couple: Male = " + (male != null ? male.getName() : "None") + " | Female = " + (female != null ? female.getName() : "None"));
+        System.out.println("Couple Alpha : Mâle = " + (male != null ? male.getName() : "Aucun") + " | Femelle = " + (female != null ? female.getName() : "Aucune"));
     }
 
     public List<Lycanthrope> reproduce(boolean hasBeta) {
@@ -32,7 +32,7 @@ public class AlphaCouple {
         //On ajoute les petits
         for (int i = 0; i <= numCubs; i++) {
             String gender = random.nextBoolean() ? "M" : "F";
-            Lycanthrope cub = new Lycanthrope("WolfCub_" + (i + 1), gender, 1, AgeCategory.YOUNG, 20, 1.0);
+            Lycanthrope cub = new Lycanthrope("Louveteau_" + (i + 1), gender, 1, AgeCategory.YOUNG, 20, 1.0);
 
             if (!hasBeta) {
                 cub.setRank(DominationRank.BETA);

@@ -22,7 +22,7 @@ public class Snowman extends Creature implements FantasticBeing {
             indoorTurns++;
             if (indoorTurns >= MAX_INDOOR_TURNS){
                 setAlive(false);
-                System.out.println("Oh no! It looks like " + getName() + " has melted!");
+                System.out.println("Oh non ! On dirait bien que " + getName() + " a fondu !");
             }
         } else {
             indoorTurns = 0;
@@ -32,12 +32,12 @@ public class Snowman extends Creature implements FantasticBeing {
 
     @Override
     public void makeSound() {
-        System.out.println("*- Drags its lower body on the ground -*");
+        System.out.println("*- Traine son bas du corps sur le sol -*");
     }
 
     @Override
     public void actFantastically() {
-        System.out.println(getName() + " splits into several small snowmen and then reassembles.");
+        System.out.println(getName() + " se divise en plusieurs petit bonhomme de neige puis se réassemble.");
         modifyChristmasMagic(3);
     }
 

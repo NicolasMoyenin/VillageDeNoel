@@ -7,7 +7,7 @@ public class SantaHouse extends Building {
     private static SantaHouse instance;
 
     private SantaHouse() {
-        super("Santa's House", 350.0, 0, false);
+        super("Maison du Père Noël", 350.0, 0, false);
     }
 
     public static SantaHouse getInstance() { //singleton (qu'une seule maison du pere noel (pas plus, pas moins)
