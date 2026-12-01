@@ -1,0 +1,16 @@
+package village.buildings;
+
+import village.characters.Creature;
+import village.characters.Character;
+
+public class Enclosure extends Building {
+
+    public Enclosure(String name, double area, int maxCapacity) {
+        super(name, area, maxCapacity, true); //batiment ouvert
+    }
+
+    @Override
+    public boolean canHost(Character c) {
+        return c instanceof Creature;
+    }
+}
