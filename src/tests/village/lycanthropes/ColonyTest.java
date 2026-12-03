@@ -17,11 +17,11 @@ public class ColonyTest {
         Lycanthrope male = new Lycanthrope("Shadow", "M", 28, AgeCategory.ADULT, 65, 1.2);
         Lycanthrope female = new Lycanthrope("Freya", "F", 26, AgeCategory.ADULT, 60, 1.1);
 
-        colony.addSolitary(male);
+        colony.addLoneWolf(male);
         colony.checkNewPackCreation();
         assertNull(male.getPack());
 
-        colony.addSolitary(female);
+        colony.addLoneWolf(female);
         colony.checkNewPackCreation();
 
         assertNotNull(male.getPack());
@@ -36,7 +36,7 @@ public class ColonyTest {
         Pack pack = new Pack("Crocs du Nord", List.of(l1));
         Colony colony = new Colony();
         colony.addPack(pack);
-        colony.addSolitary(l1);
+        colony.addLoneWolf(l1);
 
         assertSame(pack, l1.getPack());
     }
@@ -49,7 +49,7 @@ public class ColonyTest {
         Lycanthrope l2 = new Lycanthrope("Luna", "F", 30, AgeCategory.ADULT, 70, 1.1);
         Pack pack = new Pack("Crocs du Nord", List.of(l1, l2));
         colony.addPack(pack);
-        colony.addSolitary(new Lycanthrope("Shadow", "M", 28, AgeCategory.ADULT, 65, 1.2));
+        colony.addLoneWolf(new Lycanthrope("Shadow", "M", 28, AgeCategory.ADULT, 65, 1.2));
 
         assertDoesNotThrow(colony::displayAllLycanthropes);
         assertDoesNotThrow(colony::passTimeInterval);
