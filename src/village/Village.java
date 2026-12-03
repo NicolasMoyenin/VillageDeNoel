@@ -76,6 +76,11 @@ public class Village {
         System.out.println("\n--- Un intervalle de temps s'écoule dans le village... ---\n");
 
         for (Building b : buildings) {
+
+            if (b instanceof Enclosure enclosure) {
+                enclosure.getColony().passTimeInterval();
+            }
+
             //a) Modifier l'état de propreté du batiment au hasard
             if (random.nextInt(100) < 30) {
                 CleanlinessState[] states = CleanlinessState.values();
@@ -185,11 +190,16 @@ public class Village {
         workshop.addCharacter(elf1);
         workshop.addCharacter(fairy);
         dormitory.addCharacter(elf2);
-        dormitory.addCharacter(lycan); // Compatible car le dortoir n'est pas vide
+
+        enclosure.addCharacter(lycan);
+
         playground.addCharacter(child);
         enclosure.addCharacter(reindeer);
         enclosure.addCharacter(olaf);
 
+
+        // Ajout d'un loup solitaire dans la colonie de l'enclos pour la lier au TD4
+        enclosure.getColony().addLoneWolf(lycan);
 
         // Boucle : victoire si magie >= 600, défaite si magie <= 100
         int totalMagic = village.calculateTotalMagic();
