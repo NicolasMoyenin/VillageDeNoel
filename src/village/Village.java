@@ -10,6 +10,7 @@ import village.model.*;
 import village.characters.*;
 import village.characters.creatures.*;
 import village.characters.humanoids.*;
+import village.characters.Character;
 
 public class Village {
 
