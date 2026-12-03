@@ -1,10 +1,8 @@
 package village.characters;
 
-
-//NOTE : les LLM (tel que Gemini) ont grandement aidé surtout au niveau de certains calculs ou des explications de certaines fonctions.
 import village.model.Food;
 
-public abstract class Character {
+public abstract sealed class Character permits Creature,Humanoid {
     //caractéristiques des personnages.
     private String name;
     private String gender;

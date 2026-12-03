@@ -1,6 +1,6 @@
 package village.characters;
 
-public abstract class Humanoid extends Character {
+public abstract non-sealed class Humanoid extends Character {
 
     private boolean atWork = false;
 
