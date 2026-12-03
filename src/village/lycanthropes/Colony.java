@@ -25,7 +25,7 @@ public class Colony {
         }
     }
 
-    public void addSolitary(Lycanthrope l) {
+    public void addLoneWolf(Lycanthrope l) {
         if (l != null && l.getPack() == null && !solitaries.contains(l)) {
             solitaries.add(l);
         }
@@ -118,8 +118,8 @@ public class Colony {
         Pack northPack = new Pack("Crocs du Nord", founders);
         colony.addPack(northPack);
 
-        colony.addSolitary(new Lycanthrope("Shadow", "M", 28, AgeCategory.ADULT, 65, 1.2));
-        colony.addSolitary(new Lycanthrope("Freya", "F", 26, AgeCategory.ADULT, 60, 1.1));
+        colony.addLoneWolf(new Lycanthrope("Shadow", "M", 28, AgeCategory.ADULT, 65, 1.2));
+        colony.addLoneWolf(new Lycanthrope("Freya", "F", 26, AgeCategory.ADULT, 60, 1.1));
 
         for (int turn = 1; turn <= 3; turn++) {
             colony.displayAllLycanthropes();
