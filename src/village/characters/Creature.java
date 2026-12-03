@@ -3,7 +3,7 @@ import java.util.List;
 import java.util.Random;
 import village.characters.creatures.Lycanthrope;
 
-public abstract class Creature extends Character {
+public abstract non-sealed class Creature extends Character {
 
     public Creature(String name, String gender, int age) {
         super(name, gender, age);
