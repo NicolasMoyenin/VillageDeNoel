@@ -2,6 +2,7 @@ package village.buildings;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Iterator;
 import village.model.Food;
 import village.characters.Character;
 
@@ -37,5 +38,16 @@ public class Storage extends Building {
             return true;
         }
         return false;
+    }
+
+    // Itérateur explicite sur HashMap pour retirer les stocks tombés a 0 ou moins
+    public void cleanEmptyStocks() {
+        var it = foodStock.entrySet().iterator();
+        while (it.hasNext()) {
+            var entry = it.next();
+            if (entry.getValue() <= 0) {
+                it.remove();
+            }
+        }
     }
 }

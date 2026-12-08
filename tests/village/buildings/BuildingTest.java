@@ -1,7 +1,6 @@
-package tests.village.buildings;
+package village.buildings;
 
 import org.junit.jupiter.api.Test;
-import village.buildings.*;
 import village.characters.creatures.Lycanthrope;
 import village.characters.creatures.NorthSpirit;
 import village.characters.creatures.Reindeer;

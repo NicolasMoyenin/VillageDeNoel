@@ -1,7 +1,6 @@
-package tests.village.buildings;
+package village.buildings;
 
 import org.junit.jupiter.api.Test;
-import village.buildings.CandyShop;
 import village.characters.creatures.Reindeer;
 import village.characters.humanoids.Elf;
 
