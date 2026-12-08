@@ -1,0 +1,117 @@
+@startuml VillageDeNoel
+skinparam packageStyle rectangle
+skinparam linetype ortho
+hide empty members
+
+package "village" {
+  class Village
+  class SantaClaus
+}
+
+package "village.interfaces" {
+  interface Entertainable
+  interface FantasticBeing
+  interface Worker
+}
+
+package "village.buildings" {
+  abstract class Building
+  class CandyShop
+  class ClockTower
+  class DormitoryChalet
+  class Enclosure
+  class MagicSchool
+  class Playground
+  class PostOffice
+  class SantaHouse
+  class Storage
+  class ToyShop
+  class Workshop
+
+  CandyShop --|> Building
+  ClockTower --|> Building
+  DormitoryChalet --|> Building
+  Enclosure --|> Building
+  MagicSchool --|> Building
+  Playground --|> Building
+  PostOffice --|> Building
+  SantaHouse --|> Building
+  Storage --|> Building
+  ToyShop --|> Building
+  Workshop --|> Building
+}
+
+package "village.characters" {
+  abstract class Character
+  abstract class Creature
+  abstract class Humanoid
+
+  Creature --|> Character
+  Humanoid --|> Character
+}
+
+package "village.characters.creatures" {
+  class Lycanthrope
+  class NorthSpirit
+  class Reindeer
+  class Snowman
+
+  Lycanthrope --|> Creature
+  NorthSpirit --|> Creature
+  Reindeer --|> Creature
+  Snowman --|> Creature
+
+  Lycanthrope ..|> FantasticBeing
+  NorthSpirit ..|> FantasticBeing
+  Snowman ..|> FantasticBeing
+}
+
+package "village.characters.humanoids" {
+  class ChristmasFairy
+  class Elf
+  class PostalElf
+  class VisitingChild
+
+  ChristmasFairy --|> Humanoid
+  Elf --|> Humanoid
+  PostalElf --|> Humanoid
+  VisitingChild --|> Humanoid
+
+  ChristmasFairy ..|> Worker
+  ChristmasFairy ..|> FantasticBeing
+  Elf ..|> Entertainable
+  Elf ..|> Worker
+  Elf ..|> FantasticBeing
+  PostalElf ..|> Worker
+  VisitingChild ..|> Entertainable
+}
+
+package "village.lycanthropes" {
+  class Colony
+  class Pack
+  class AlphaCouple
+  class Howl
+}
+
+package "village.model" {
+  enum AgeCategory
+  enum CleanlinessState
+  enum DominationRank
+  enum Food
+  enum HowlType
+  enum Prank
+}
+
+Village o-- "*" Building
+Village o-- "*" Character
+Village --> SantaClaus
+Village --> Colony
+
+Colony o-- "*" Pack
+Pack o-- "*" Lycanthrope
+Pack --> AlphaCouple
+AlphaCouple --> "2" Lycanthrope
+Howl --> Lycanthrope
+Howl --> HowlType
+
+@enduml
