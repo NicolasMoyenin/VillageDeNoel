@@ -2,6 +2,9 @@ package village.characters.creatures;
 
 import org.junit.jupiter.api.Test;
 import village.characters.Character;
+import village.characters.creatures.Lycanthrope;
+import village.characters.creatures.NorthSpirit;
+import village.characters.creatures.Reindeer;
 import village.characters.humanoids.Elf;
 
 import java.util.List;

@@ -1,6 +1,7 @@
-package village.buildings;
+package tests.village.buildings;
 
 import org.junit.jupiter.api.Test;
+import village.buildings.Storage;
 import village.characters.humanoids.Elf;
 import village.model.Food;
 
