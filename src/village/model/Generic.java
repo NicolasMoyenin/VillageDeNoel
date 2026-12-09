@@ -5,7 +5,7 @@ import java.util.List;
 
 
 /**
- * Définit la classe CharacterSorter, qui tri les personnages en fonction de leur magie.
+ * Classe qui permet de faire des registres génériques (de String, Pack etc).
  *
  * @author Nicolas & Aurèle
  */
