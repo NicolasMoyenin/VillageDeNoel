@@ -3,12 +3,30 @@ import java.util.List;
 import java.util.Random;
 import village.characters.creatures.Lycanthrope;
 
+/**
+ * Définit une créature du village de Noël.
+ *
+ * @author Nicolas & Aurèle
+ */
 public abstract non-sealed class Creature extends Character {
 
+    /**
+     * Constructeur de la classe Creature.
+     *
+     * @param name le nom de la créature
+     * @param gender le genre de la créature
+     * @param age l'âge de la créature
+     */
     public Creature(String name, String gender, int age) {
         super(name, gender, age);
     }
 
+    /**
+     * Tente une rencontre fatale avec un humanoïde devant des témoins.
+     *
+     * @param target l'humanoïde ciblé
+     * @param witnesses la liste des témoins présents
+     */
     public void fatalEncounter(Humanoid target, List<Character> witnesses) {
         if (!target.isAlive()) {
             return;

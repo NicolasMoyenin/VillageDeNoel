@@ -7,30 +7,51 @@ import village.model.AgeCategory;
 import village.model.HowlType;
 import village.characters.creatures.Lycanthrope;
 
+/**
+ * Définit la classe Colony, qui gère les meutes et les lycanthropes solitaires d'une colonie.
+ *
+ * @author Nicolas & Aurèle
+ */
 public class Colony {
 
     private List<Pack> packs;
     private List<Lycanthrope> solitaries;
     private boolean matingSeason;
 
+    /**
+     * Constructeur de la classe Colony.
+     */
     public Colony() {
         this.packs = new ArrayList<>();
         this.solitaries = new ArrayList<>();
         this.matingSeason = false;
     }
 
+    /**
+     * Ajoute une meute à la colonie.
+     *
+     * @param p la meute à ajouter
+     */
     public void addPack(Pack p) {
         if (p != null && !packs.contains(p)) {
             packs.add(p);
         }
     }
 
+    /**
+     * Ajoute un lycanthrope solitaire à la colonie.
+     *
+     * @param l le lycanthrope solitaire à ajouter
+     */
     public void addLoneWolf(Lycanthrope l) {
         if (l != null && l.getPack() == null && !solitaries.contains(l)) {
             solitaries.add(l);
         }
     }
 
+    /**
+     * Affiche tous les lycanthropes de la colonie.
+     */
     public void displayAllLycanthropes() {
         System.out.println("\n================ ÉTAT DE LA COLONIE ================");
         for (Pack p : packs) {
@@ -43,6 +64,9 @@ public class Colony {
         }
     }
 
+    /**
+     * Vérifie si un couple de solitaires peut former une nouvelle meute.
+     */
     public void checkNewPackCreation() {
         Lycanthrope solitaryMale = null;
         Lycanthrope solitaryFemale = null;
@@ -64,6 +88,9 @@ public class Colony {
         }
     }
 
+    /**
+     * Simule un intervalle de temps dans la colonie.
+     */
     public void passTimeInterval() {
         Random random = new Random();
         matingSeason = random.nextBoolean();
@@ -106,6 +133,11 @@ public class Colony {
         }
     }
 
+    /**
+     * Point d'entrée pour tester la colonie de lycanthropes.
+     *
+     * @param args les arguments de la ligne de commande
+     */
     public static void main(String[] args) {
         Colony colony = new Colony();
 

@@ -12,6 +12,12 @@ import village.characters.creatures.*;
 import village.characters.humanoids.*;
 import village.characters.Character;
 
+/**
+ * Définit la classe Village, qui contient les bâtiments et les personnages, et gère le déroulement du jeu.
+ *
+ * @author Nicolas & Aurèle
+ */
+
 public class Village {
 
     private SantaClaus santaClaus;
@@ -19,6 +25,12 @@ public class Village {
     private int maxCapacity;
     private List<Building> buildings;
 
+    /**
+     * Constructeur de la classe Village.
+     *
+     * @param  maxArea superficie maximale du village
+     * @param maxCapacity capacité maximale du village
+     */
     public Village(double maxArea, int maxCapacity) {
         this.santaClaus = SantaClaus.getInstance();
         this.maxArea = maxArea;
@@ -26,7 +38,13 @@ public class Village {
         this.buildings = new ArrayList<>();
     }
 
-    //ajout bat en verifiant superficie totale
+
+    /**
+     * Ajoute un bâtiment au village.
+     *
+     * @param  b le bâtiment à ajouter
+     * @return true si le bâtiment a été ajouté avec succès, false sinon
+     */
     public boolean addBuilding(Building b) {
         if (b == null || buildings.contains(b)) {
             return false;
@@ -43,7 +61,9 @@ public class Village {
         return false;
     }
 
-    //Affiche nombre total de personnages dans le village
+    /**
+     * Affiche nombre total de personnages dans le village.
+     */
     public void displayCharacterCount() {
         int total = 0;
         for (Building bld : buildings) {
@@ -52,14 +72,20 @@ public class Village {
         System.out.println("Nombre total de personnages : " + total);
     }
 
-    //Affiche personnages de tous les batiments
+    /**
+     * Affiche les personnages de tous les bâtiments.
+     */
     public void displayAllBuildings() {
         for (Building bld : buildings) {
             bld.displayCharacteristics();
         }
     }
 
-    //calculer magie totale du village pour victoire/défaite
+    /**
+     * Calcule la magie totale du village pour déterminer la victoire ou la défaite.
+     *
+     * @return la somme de la magie de Noël de tous les personnages
+     */
     public int calculateTotalMagic() {
         int total = 0;
         for (Building b : buildings) {
@@ -70,7 +96,9 @@ public class Village {
         return total;
     }
 
-    //intervalle de temps (événements aléatoires + activités)
+    /**
+     * Fait s'écouler un intervalle de temps dans le village (événements aléatoires et activités).
+     */
     public void passTimeInterval() {
         Random random = new Random();
         System.out.println("\n--- Un intervalle de temps s'écoule dans le village... ---\n");
@@ -155,7 +183,11 @@ public class Village {
         }
     }
 
-    // Simulation
+    /**
+     * Point d'entrée principal pour lancer la simulation du village.
+     *
+     * @param args les arguments de la ligne de commande
+     */
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         Village village = new Village(2000.0, 50);

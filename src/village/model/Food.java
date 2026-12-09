@@ -1,5 +1,10 @@
 package village.model;
 
+/**
+ * Définit l'énumération Food représentant les types de nourriture.
+ *
+ * @author Nicolas & Aurèle
+ */
 public enum Food {
     COOKIE(15),
     HOT_CHOCOLATE(20),
@@ -15,6 +20,11 @@ public enum Food {
         this.nutritionalValue = nutritionalValue;
     }
 
+    /**
+     * Retourne la valeur nutritionnelle de l'aliment.
+     *
+     * @return la valeur nutritionnelle
+     */
     public int getNutritionalValue(){
         return nutritionalValue;
     }
