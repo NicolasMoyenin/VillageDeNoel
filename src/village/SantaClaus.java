@@ -63,12 +63,14 @@ public class SantaClaus {
         int remainingActions = maxActions;
 
         while (remainingActions > 0) {
-            System.out.println("\n=== MENU DU PÈRE NOËL (Actions restantes : " + remainingActions + ") ===\n");
-            System.out.println("1. Examiner un bâtiment");
-            System.out.println("2. Demander l'entretien d'un bâtiment");
-            System.out.println("3. Transférer un personnage");
-            System.out.println("0. Terminer le tour");
-            System.out.print("Votre choix : ");
+            System.out.print("\033[H\033[2J");
+            System.out.flush();
+            System.out.println("\n <=(¤)=> MENU DU PÈRE NOËL (Actions restantes : " + remainingActions + ") <=(¤)=>\n");
+            System.out.println("[1] - Examiner un bâtiment");
+            System.out.println("[2] - Demander l'entretien d'un bâtiment");
+            System.out.println("[3] - Transférer un personnage");
+            System.out.println("[0] - Terminer le tour");
+            System.out.print("Votre choix -> ");
 
             int choice = scanner.nextInt();
             if (choice == 0) {
