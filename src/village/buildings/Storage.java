@@ -2,9 +2,9 @@ package village.buildings;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Iterator;
 import village.model.Food;
 import village.characters.Character;
+import village.model.InsufficientStockException;
 
 public class Storage extends Building {
 
@@ -35,12 +35,16 @@ public class Storage extends Building {
         int currentStock = foodStock.getOrDefault(food, 0);
         if (currentStock >= quantity) {
             foodStock.put(food, currentStock - quantity);
+            if (currentStock - quantity <= 0) {
+                cleanEmptyStocks();
+            }
             return true;
         }
         return false;
+
     }
 
-    // Itérateur explicite sur HashMap pour retirer les stocks tombés a 0 ou moins
+    // Itérateur sur HashMap pour retirer les stocks tombés a 0 ou moins
     public void cleanEmptyStocks() {
         var it = foodStock.entrySet().iterator();
         while (it.hasNext()) {
@@ -48,6 +52,24 @@ public class Storage extends Building {
             if (entry.getValue() <= 0) {
                 it.remove();
             }
+        }
+    }
+
+
+    public void withdrawFood(Food food, int quantity) throws InsufficientStockException {
+        if (food == null || quantity <= 0) {
+            throw new InsufficientStockException("Erreur dans l'aliment ou la quantité.");
+        }
+
+        int currentStock = foodStock.getOrDefault(food, 0);
+        if (currentStock < quantity) {
+            throw new InsufficientStockException("Stock insuffisant pour " + food + " (disponible : " + currentStock + ",quantité demandé : " + quantity + ").");
+        }
+
+        foodStock.put(food, currentStock - quantity);
+
+        if(currentStock - quantity <= 0){
+            cleanEmptyStocks();
         }
     }
 }
