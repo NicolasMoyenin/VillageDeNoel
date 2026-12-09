@@ -5,6 +5,11 @@ import village.characters.Character;
 import java.util.List;
 import java.util.Scanner;
 
+/**
+ * Définit la classe SantaClaus représentant le Père Noël (singleton).
+ *
+ * @author Nicolas & Aurèle
+ */
 public class SantaClaus {
 
     private static SantaClaus instance;
@@ -13,6 +18,11 @@ public class SantaClaus {
         // l'énoncé donne aucune caractéristiques
     }
 
+    /**
+     * Retourne l'instance unique de SantaClaus.
+     *
+     * @return l'instance unique de SantaClaus
+     */
     public static SantaClaus getInstance() {//singleton
         if (instance == null) {
             instance = new SantaClaus();
@@ -20,18 +30,36 @@ public class SantaClaus {
         return instance;
     }
 
+    /**
+     * Examine un bâtiment en affichant ses caractéristiques.
+     *
+     * @param b le bâtiment à examiner
+     */
     public void examineBuilding(Building b) {
         if (b != null) {
             b.displayCharacteristics();
         }
     }
 
+    /**
+     * Demande l'entretien d'un bâtiment.
+     *
+     * @param b le bâtiment à nettoyer
+     */
     public void requestMaintenance(Building b) {
         if (b != null) {
             b.clean();
         }
     }
 
+    /**
+     * Transfère un personnage d'un bâtiment source vers un bâtiment destination.
+     *
+     * @param c le personnage à transférer
+     * @param source le bâtiment de départ
+     * @param destination le bâtiment d'arrivée
+     * @return true si le transfert a réussi, false sinon
+     */
     public boolean transferCharacter(Character c, Building source, Building destination) {
         if (c == null || source == null || destination == null) {
             System.out.println("Échec de transfert : personnage ou bâtiment invalide.");
@@ -59,6 +87,13 @@ public class SantaClaus {
 
 
     //Menu pour pere noel
+    /**
+     * Lance le tour de jeu du Père Noël.
+     *
+     * @param buildings la liste des bâtiments du village
+     * @param maxActions le nombre maximal d'actions autorisées
+     * @param scanner le scanner pour lire les entrées utilisateur
+     */
     public void playTurn(List<Building> buildings, int maxActions, Scanner scanner) {
         int remainingActions = maxActions;
 
