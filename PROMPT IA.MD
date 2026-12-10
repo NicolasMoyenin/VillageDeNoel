@@ -8,6 +8,9 @@ Résultat -> Traduction des noms de variables et fonctions ainsi que les classes
 
 Résultat -> Implémentation de nouvelles classes de tests (à partir de BuildingTest).
 
+- Grace aux notions utlisés dans les commentaires Javadoc que j'ai implémenté dans Village.java, génère de nouveaux commentaires dans les classes que je n'ai pas traité. Evite d'utiliser des notions que je n'ai pas mobilisé dans les commentaires déjà implémentés.
+
+Résultat -> Implémentation de nouveaux commentaires JavaDoc a partir de mon travail dans la classe Village.
 
 - Génère moi des noms pour des loups, bonhomme de neige, enfant, elfes ou encore des fées.
 
