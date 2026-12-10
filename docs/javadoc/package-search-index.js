@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"village"},{"l":"village.buildings"},{"l":"village.characters"},{"l":"village.characters.creatures"},{"l":"village.characters.humanoids"},{"l":"village.interfaces"},{"l":"village.lycanthropes"},{"l":"village.model"}];updateSearchResults();
