@@ -271,7 +271,7 @@ public class Village {
             System.out.println("Magie de Noël totale du village : " + totalMagic);
             village.displayCharactersSortedByMagic();
             village.passTimeInterval();
-            village.santaClaus.playTurn(village.buildings, 2, scanner); // 2 actions max par tour
+            village.santaClaus.playTurn(village.buildings, 2, scanner); //  2 actions max par tour
 
             totalMagic = village.calculateTotalMagic();
         }
