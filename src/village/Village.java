@@ -24,6 +24,7 @@ public class Village {
     private double maxArea;
     private int maxCapacity;
     private List<Building> buildings;
+    private Generic<String> eventLog;
 
     /**
      * Constructeur de la classe Village.
@@ -36,11 +37,12 @@ public class Village {
         this.maxArea = maxArea;
         this.maxCapacity = maxCapacity;
         this.buildings = new ArrayList<>();
+        this.eventLog = new Generic<>();
     }
 
 
     /**
-     * Ajoute un bâtiment au village.
+     * Ajoute un bâtiment au village et l'enregistre dans les logs.
      *
      * @param  b le bâtiment à ajouter
      * @return true si le bâtiment a été ajouté avec succès, false sinon
@@ -55,6 +57,7 @@ public class Village {
         }
         if (currentArea + b.getArea() <= maxArea) {
             buildings.add(b);
+            eventLog.add("Bâtiment ajouté : " + b.getName());
             return true;
         }
         System.out.println("Superficie max atteinte pour " + b.getName());
@@ -94,6 +97,20 @@ public class Village {
             }
         }
         return total;
+    }
+
+    /**
+     * Affiche tous les personnages présents dans le village triés par magie décroissante.
+     */
+    public void displayCharactersSortedByMagic() {
+        List<Character> allCharacters = new ArrayList<>();
+        for (Building b : buildings) {
+            allCharacters.addAll(b.getPresentCharacters());
+        }
+        List<Character> sorted = CharacterSorter.getSortedByMagicDesc(allCharacters);
+        for (Character c : sorted) {
+            System.out.println("| Personnage : [" + c.getName() + "], Magie : [" + c.getChristmasMagic() + "] |");
+        }
     }
 
     /**
@@ -160,7 +177,7 @@ public class Village {
                 }
             }
 
-            // g) Generation aléatoire de rencontres funèbres (si Creature + Humanoide dans mrme bat)
+            // g) Generation aléatoire de rencontres funèbres (si Creature + Humanoide dans meme bat)
 
             Creature presentCreature = null;
             Humanoid presentHumanoid = null;
@@ -233,12 +250,26 @@ public class Village {
         // Ajout d'un loup solitaire dans la colonie de l'enclos pour la lier au TD4
         enclosure.getColony().addLoneWolf(lycan);
 
-        // Boucle : victoire si magie >= 600, défaite si magie <= 100
+
+
+        VillageThread villagejob =new VillageThread("Suivi-Village", village, 2, 300);
+        Thread thread = new Thread(villagejob,"Village-Monitor");
+
+        thread.start();
+        try {
+            thread.join();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+
+
         int totalMagic = village.calculateTotalMagic();
+
+        // Boucle : victoire si magie >= 600, défaite si magie <= 100
         while (totalMagic > 100 && totalMagic < 600) {
             village.displayCharacterCount();
             System.out.println("Magie de Noël totale du village : " + totalMagic);
-
+            village.displayCharactersSortedByMagic();
             village.passTimeInterval();
             village.santaClaus.playTurn(village.buildings, 2, scanner); // 2 actions max par tour
 
